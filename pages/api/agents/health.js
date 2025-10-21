@@ -1,0 +1,42 @@
+/**
+ * API Endpoint: /api/agents/health
+ * Get system health and agent status
+ */
+
+import PayrollAgentSystem from '../../../agents/index.js';
+
+// Initialize the agent system (in production, this would be singleton)
+let agentSystem = null;
+
+async function getAgentSystem() {
+  if (!agentSystem) {
+    agentSystem = new PayrollAgentSystem();
+    await agentSystem.initialize();
+  }
+  return agentSystem;
+}
+
+export default async function handler(req, res) {
+  if (req.method !== 'GET') {
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
+
+  try {
+    const system = await getAgentSystem();
+
+    // Get system health
+    const health = system.getSystemHealth();
+
+    return res.status(200).json({
+      success: true,
+      data: health
+    });
+
+  } catch (error) {
+    console.error('Error in health endpoint:', error);
+    return res.status(500).json({
+      success: false,
+      error: error.message
+    });
+  }
+}

@@ -2,11 +2,13 @@
   "name": "ethonline",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build --turbopack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:agents": "node agents/examples/test.js"
   },
   "dependencies": {
     "react": "19.1.0",
